@@ -1,0 +1,1552 @@
+<!-- =====================================================
+ULTIMATE PREMIUM MULTI PAGE BIRTHDAY SURPRISE WEBSITE
+FEATURES INCLUDED:
+✔ Intro Character Page
+✔ Password Lock
+✔ Fake Hacking Screen
+✔ Typing Animation
+✔ Countdown Timer
+✔ Photo Gallery
+✔ Reasons Why You Are Special Slider
+✔ Candle Blow Animation
+✔ Candle Glow Effect
+✔ Fireworks Celebration
+✔ Mini Heart Catching Game
+✔ Voice Note Page
+✔ Gift Box Opening Animation
+✔ 3D Rotating Birthday Card
+✔ Neon Glow Text
+✔ Shooting Stars
+✔ Confetti Effects
+✔ Piano Background Music
+✔ Magic Click Effects
+===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ultimate Birthday Surprise 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#050816;
+    color:white;
+    position:relative;
+}
+/* FIX PAGE 15 */
+
+#page15{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#050816;
+    z-index:999;
+}
+
+#page15.active{
+    display:flex;
+}
+/* STARRY BACKGROUND */
+
+.stars,
+.stars2,
+.stars3{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-2;
+}
+
+.stars{
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 50px 80px, white, transparent),
+    radial-gradient(1px 1px at 90px 40px, white, transparent);
+    background-size:200px 200px;
+    animation:moveStars 100s linear infinite;
+}
+
+.stars2{
+    background-size:300px 300px;
+    animation:moveStars 150s linear infinite;
+}
+
+.stars3{
+    background-size:400px 400px;
+    animation:moveStars 200s linear infinite;
+}
+
+@keyframes moveStars{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-1000px);
+    }
+}
+
+/* SHOOTING STARS */
+
+.shooting-star{
+    position:fixed;
+    top:-100px;
+    width:3px;
+    height:120px;
+    background:linear-gradient(white,transparent);
+    transform:rotate(45deg);
+    animation:shoot 4s linear infinite;
+    opacity:0.8;
+    z-index:-1;
+}
+
+@keyframes shoot{
+
+    0%{
+        transform:translate(0,0) rotate(45deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translate(1200px,900px) rotate(45deg);
+        opacity:0;
+    }
+}
+
+/* PAGE */
+
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.active{
+    display:flex;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:40px;
+    width:90%;
+    max-width:850px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* BUTTON */
+
+button{
+    margin-top:25px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:#ff4081;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+/* INPUT */
+
+input{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    width:250px;
+    margin-top:20px;
+    text-align:center;
+    font-size:18px;
+}
+
+/* PERSON */
+
+/* INTRO GIRL ANIMATION */
+
+.girl-container{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.girl{
+    position:absolute;
+    left:-200px;
+    font-size:160px;
+    animation:girlWalk 5s forwards;
+}
+
+@keyframes girlWalk{
+
+    0%{
+        left:-200px;
+    }
+
+    70%{
+        left:42%;
+    }
+
+    100%{
+        left:42%;
+    }
+}
+
+.hello-text{
+
+    position:absolute;
+
+    top:60%;
+
+    font-size:55px;
+
+    opacity:0;
+
+    color:#fff;
+
+    text-shadow:
+    0 0 10px #ff4da6,
+    0 0 20px #ff4da6,
+    0 0 40px #ff4da6;
+
+    animation:showHello 2s forwards;
+
+    animation-delay:4.5s;
+}
+
+@keyframes showHello{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HACK SCREEN */
+
+#hackText{
+    color:#00ff00;
+    font-size:22px;
+    line-height:1.8;
+    font-family:monospace;
+    white-space:pre-line;
+}
+
+/* TYPING */
+
+#typing{
+    font-size:22px;
+    line-height:1.8;
+    min-height:120px;
+    margin-top:20px;
+}
+
+/* NEON */
+
+.neon{
+    color:white;
+
+    text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ff4da6,
+    0 0 20px #ff4da6,
+    0 0 40px #ff4da6,
+    0 0 80px #ff4da6;
+
+    animation:neonGlow 1.5s infinite alternate;
+}
+
+@keyframes neonGlow{
+
+    from{
+        opacity:0.8;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.box{
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:20px;
+    min-width:90px;
+}
+
+/* MEMORY SLIDESHOW */
+
+.memory-slider{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.memory-slider img{
+    width:250px;
+    height:320px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.2);
+    transition:all 0.8s ease;
+}
+.memory-caption{
+    margin-top:20px;
+    font-size:24px;
+    color:#fff;
+    text-align:center;
+    max-width:600px;
+    line-height:1.6;
+    text-shadow:0 0 10px #ff4da6;
+}
+
+/* SORRY */
+
+.sorry-text{
+    font-size:24px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+/* CAKE */
+
+.candle-container{
+    position:relative;
+    margin-top:30px;
+}
+
+.cake-big{
+    font-size:180px;
+}
+
+.flame{
+    position:absolute;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:50px;
+    cursor:pointer;
+    animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+    from{
+        transform:translateX(-50%) scale(1);
+    }
+    to{
+        transform:translateX(-50%) scale(1.2);
+    }
+}
+
+/* GLOW EFFECT */
+
+.glow-effect{
+    animation:darkGlow 2s forwards;
+}
+
+@keyframes darkGlow{
+
+    from{
+        background:#050816;
+    }
+
+    to{
+        background:black;
+    }
+}
+
+.wish-text{
+    display:none;
+    margin-top:20px;
+    font-size:40px;
+    color:#ffd700;
+
+    text-shadow:
+    0 0 10px #ffd700,
+    0 0 20px #ffd700,
+    0 0 40px #ffd700;
+}
+
+/* FIREWORKS */
+
+.fireworks{
+    font-size:120px;
+    animation:boom 1s infinite;
+}
+
+@keyframes boom{
+    0%{transform:scale(0.8);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(0.8);}
+}
+
+/* MINI GAME */
+
+.game-area{
+    width:100%;
+    height:400px;
+    position:relative;
+    overflow:hidden;
+    margin-top:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+}
+
+.heart{
+    position:absolute;
+    font-size:40px;
+    cursor:pointer;
+    animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+
+    from{
+        top:-50px;
+    }
+
+    to{
+        top:450px;
+    }
+}
+
+/* GIFT */
+
+.gift-box{
+    position:relative;
+    width:200px;
+    height:200px;
+    margin:40px auto;
+    cursor:pointer;
+}
+
+.box-body{
+    width:200px;
+    height:200px;
+    background:#ff4081;
+    border-radius:20px;
+}
+
+.lid{
+    position:absolute;
+    width:220px;
+    height:50px;
+    background:#ff79a8;
+    top:-30px;
+    left:-10px;
+    border-radius:20px;
+    transition:1s;
+}
+
+.open .lid{
+    transform:rotate(-25deg) translateY(-120px);
+}
+
+/* 3D CARD */
+
+.scene{
+    width:300px;
+    height:400px;
+    perspective:1000px;
+    margin:auto;
+}
+
+.birthday-card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:1s;
+}
+
+.birthday-card.flip{
+    transform:rotateY(180deg);
+}
+
+.front,
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:25px;
+    backface-visibility:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.front{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+.back{
+    background:white;
+    color:#ff4081;
+    transform:rotateY(180deg);
+}
+
+h1{
+    font-size:55px;
+}
+
+h2{
+    margin-top:10px;
+}
+/* MISS YOU PAGE */
+
+@keyframes floatGirl{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+/* SCROLL FOR LONG MESSAGE PAGES */
+
+#page12 .card,
+#page14 .card{
+    max-height:85vh;
+    overflow-y:auto;
+}
+
+/* NICE SCROLLBAR */
+
+#page12 .card::-webkit-scrollbar,
+#page14 .card::-webkit-scrollbar{
+    width:8px;
+}
+
+#page12 .card::-webkit-scrollbar-thumb,
+#page14 .card::-webkit-scrollbar-thumb{
+    background:#ff4081;
+    border-radius:10px;
+}
+
+#page12 .card::-webkit-scrollbar-track,
+#page14 .card::-webkit-scrollbar-track{
+    background:rgba(255,255,255,0.1);
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<div class="shooting-star" style="left:10%;animation-delay:0s;"></div>
+<div class="shooting-star" style="left:40%;animation-delay:2s;"></div>
+<div class="shooting-star" style="left:70%;animation-delay:4s;"></div>
+
+<!-- MUSIC DISABLED FOR TEST -->
+<!--
+<audio autoplay loop id="bgMusic">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=beautiful-piano-ambient-110624.mp3" type="audio/mp3">
+</audio>
+-->
+<!-- PAGE 0 -->
+
+<section class="page active" id="page0">
+
+<div class="girl-container">
+
+<div class="girl">
+🕺🏻
+</div>
+
+<div class="hello-text" id="helloText">
+Hii Manu ✋🏻💖
+</div>
+
+</div>
+
+</section>
+
+<!-- PAGE 1 -->
+
+<section class="page" id="page1">
+
+<div class="card">
+
+<h1 class="neon">🔐 Secret Birthday Surprise 🔐</h1>
+
+<h2>Enter Password to Unlock further</h2>
+<h3>Hint : Our fav Curry</h3>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="checkPassword()">
+Unlock 💖
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<div id="hackText"></div>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+<div class="card">
+
+<h1 class="neon">🎂 Happy Birthday 🎂</h1>
+
+<h2>To The Most Special Person In My World 🌝💗</h2>
+
+<div id="typing"></div>
+
+<button onclick="nextPage(3,4); startCountdown();">
+Start my Surprise 💕✨
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<div class="card">
+
+<h1 class="neon">⏰ Countdown ⏰</h1>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">00</h2>
+<p>Days</p>
+</div>
+
+<div class="box">
+<h2 id="hours">00</h2>
+<p>Hours</p>
+</div>
+
+<div class="box">
+<h2 id="minutes">00</h2>
+<p>Minutes</p>
+</div>
+
+<div class="box">
+<h2 id="seconds">00</h2>
+<p>Seconds</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PAGE 6 -->
+
+<section class="page" id="page6">
+
+<div class="card">
+
+<h1 class="neon">📸 Beautiful Memories 📸</h1>
+
+<div class="memory-slider">
+
+    <img id="memoryImage"
+    src="photo1.jpg"
+    alt="Memory">
+
+    <p id="memoryCaption" class="memory-caption">
+        One of my favorite smiles 💖
+    </p>
+
+</div>
+
+<button onclick="nextPage(6,7)">
+Continue ✨
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 7 -->
+
+<section class="page" id="page7">
+
+<div class="card">
+
+<h1 class="neon">💞 Why You Are Special 💞</h1>
+
+<div id="reasonBox" style="
+margin-top:40px;
+font-size:32px;
+min-height:140px;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+line-height:1.7;
+transition:0.5s;
+">
+
+😊 Your smile can brighten my whole day 💖
+
+</div>
+
+<button onclick="nextPage(7,8)">
+Continue 😊
+</button>
+
+</div>
+
+</section>
+<!-- PAGE 8 -->
+
+<section class="page" id="page8">
+
+<div class="card">
+
+<h1 class="neon">🎂 It's Cake Time 🎂</h1>
+<h2>🎆 Blow The Candle 🎆</h2>
+
+<p style="margin-top:20px;font-size:22px;">
+Tap the candle to blow it out 💨
+</p>
+
+<div class="candle-container">
+
+<div class="flame" id="flame" onclick="blowCandle()">
+🔥
+</div>
+
+<div class="cake-big">🎂</div>
+
+</div>
+
+<div class="wish-text" id="wishText">
+Happy Birthday My MOON 💞💖
+</div>
+
+</div>
+
+</section>
+
+<!-- PAGE 9 -->
+
+<section class="page" id="page9">
+
+<div class="card">
+
+<h1 class="neon">🎆 Celebration Time 🎆</h1>
+
+<div class="fireworks">🎇</div>
+
+<h2>Happy Birthday Beautiful 💖</h2>
+
+<button onclick="fireworksShow()">
+Celebrate 🎉
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 10 -->
+
+<section class="page" id="page10">
+
+<div class="card">
+
+<h1 class="neon">🎮 Catch The Hearts 🎮</h1>
+
+<p style="margin-top:15px;font-size:22px;">
+Catch 10 hearts to unlock Next surprise 💖
+</p>
+
+<h2 id="score">
+Score: 0
+</h2>
+
+<div class="game-area" id="gameArea"></div>
+
+</div>
+
+</section>
+
+<!-- PAGE 11 -->
+
+<section class="page" id="page11">
+
+<div class="card" style="
+background:linear-gradient(135deg,#ff4da6,#7b2ff7,#00c6ff);
+background-size:400% 400%;
+animation:gradientMove 8s ease infinite;
+">
+
+<h1 class="neon" style="
+font-size:55px;
+margin-bottom:20px;
+">
+🎙️ Voice Message For You 🎙️
+</h1>
+
+<p style="
+margin-top:15px;
+font-size:24px;
+line-height:1.8;
+color:white;
+">
+A few words from my Heart, Wear your beautiful smile and press play 💖🌸
+</p>
+
+<div style="margin-top:35px;">
+
+<audio controls style="
+width:100%;
+max-width:500px;
+">
+<source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<div style="margin-top:50px;">
+
+<button onclick="nextPage(11,12)">
+Next 💌
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PAGE 12 -->
+
+<section class="page" id="page12">
+
+<div class="card">
+
+<h1 class="neon">🎁 Open Your Gift 🎁</h1>
+
+<div class="gift-box" onclick="showLetter()">
+
+    <div class="lid"></div>
+
+    <div class="box-body"></div>
+
+</div>
+
+<!-- LETTER PREVIEW -->
+
+<div id="letterPreview" style="
+display:none;
+margin-top:30px;
+animation:fadeIn 1s;
+">
+
+<h2>📜 A Promise Letter For You</h2>
+
+<button onclick="openLetter()">
+Open Letter 💌
+</button>
+
+</div>
+
+<!-- FULL LETTER -->
+
+<div id="promiseLetter" style="
+display:none;
+margin-top:25px;
+background:rgba(255,255,255,0.12);
+padding:25px;
+border-radius:20px;
+text-align:left;
+line-height:1.8;
+max-height:55vh;
+overflow-y:auto;
+">
+
+<h2 style="text-align:center;">💖 My Promise To You 💖</h2>
+
+<p>
+
+Dear Manu,
+
+I may not know what life has planned for us,
+but there are a few things I promise from my heart.
+
+🌸 I promise that no matter how much time passes, I will always be grateful that you were The Best Part of my life and my memories.
+
+🌸 I promise to always wish for your happiness, even during moments when I may not be standing beside you.
+
+🌸 I promise to never let misunderstandings erase the beautiful memories we've shared.
+
+🌸 I promise to pray for your success.
+
+🌸 I promise to be thankful for every moment you were part of my life.
+
+🌸 And no matter where life takes us,
+I promise, Even if I'm not present in all your happy moments, I hope to be someone you can count on during your hardest ones. 🌸
+
+Happy Birthday Manu 💖
+
+With Lots of Love & Care,
+<br><br>
+
+✨ Gaay ✨
+
+</p>
+
+</div>
+
+<!-- CONTINUE BUTTON -->
+
+<button id="giftContinueBtn"
+style="display:none;"
+onclick="nextPage(12,13)">
+Continue 💌
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 13 -->
+
+<section class="page" id="page13">
+
+<div class="scene">
+
+<div class="birthday-card">
+
+<div class="front">
+
+<h1>💖💖 Happy Birthday Manu </h1>
+
+</div>
+
+<div class="back">
+
+<h2>✨ To the Amazing Person ✨</h2>
+
+<p style="margin-top:20px;font-size:20px;">
+I hope you always find reasons to smile,
+people who cherish you,
+and moments that make your heart happy. 💖
+
+You deserve all the happiness in the world.
+Happy Birthday Manu ✨🎂🌸
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<button onclick="flipCard()">
+Open Card 💌
+</button>
+
+<button onclick="nextPage(13,14)">
+Final Message 🌸
+</button>
+
+</section>
+
+<!-- PAGE 14 -->
+
+<section class="page" id="page14">
+
+<div class="card">
+
+<h1 class="neon">💖 One Last Message 💖</h1>
+
+<p style="
+margin-top:35px;
+font-size:26px;
+line-height:2;
+">
+
+Before this Surprise ends, words I never wanted to leave unsaid... 🕊️<br><br>
+
+The past few months haven't been easy for you, and I know you've been carrying a lot of pain. I may not be able to take away the pain you've been carrying, but I know how strong you've been through it all. I've seen the battles you've fought silently, and I truly hope the days ahead bring you more peace, healing, and reasons to smile again.🌸 I also want to say sorry. Because, We had differences, and because of that, we stopped talking for a while. If I ever hurt you through my words, actions, or mistakes, I'm genuinely sorry Manu.💖 As we see, Life is moving fast. Soon we'll both be starting new chapters in different or may in same cities, chasing our careers and dreams. Before that happens, I don't want misunderstandings to be the last thing between us. Let's start Fresh 💖 No matter what happened, I've always loved, loving and will love you. So today, on your birthday, I just want to leave the past behind and wish you a year filled with healing, happiness, success, and beautiful memories on coming days.🌷<br><br>
+
+Some people may leave this world,  
+but their love never leaves our hearts 💫<br><br>
+
+Even during difficult days,  
+please remember that you are stronger than you think 💖🌸<br><br>
+
+No matter what happens,  
+keep moving forward slowly... one step at a time ✨<br><br>
+
+And never forget —  
+your smile still makes the world brighter 🌙💞<br><br>
+
+If life ever feels too heavy, my Phone and my Heart will always be open for you. It doesn't matter if it's midnight or sunrise—you can call me anytime, and I'll be there for you. 💖🌸❤️
+
+</p>
+
+<h2 style="
+margin-top:35px;
+font-size:32px;
+color:#ffd700;
+text-shadow:
+0 0 10px #ffd700,
+0 0 20px #ffd700;
+">
+Love you sooo much Manu 🌸
+</h2>
+<button onclick="nextPage(14,15)">
+One More Page 💖
+</button>
+</div>
+
+</section>
+
+<!-- PAGE 15 -->
+
+<section class="page" id="page15">
+
+<div style="
+font-size:180px;
+animation:floatGirl 3s ease-in-out infinite;
+">
+👧
+</div>
+
+<div style="
+margin-top:30px;
+font-size:55px;
+line-height:1.8;
+text-align:center;
+color:white;
+text-shadow:
+0 0 10px #ff4da6,
+0 0 20px #ff4da6,
+0 0 40px #ff4da6;
+animation:fadeIn 3s forwards;
+">
+
+Miss You So Much Manu 💖<br>
+Take Care 🌸
+Please remember me in your Tough Times 
+
+</div>
+
+</section>
+<script>
+/* PAGE CHANGE */
+
+function nextPage(current,next){
+
+    document.getElementById("page"+current).classList.remove("active");
+
+    document.getElementById("page"+next).classList.add("active");
+}
+
+/* PASSWORD */
+
+function checkPassword(){
+
+    let pass=document.getElementById("password").value;
+
+    if(pass=="ulavacharu"){
+
+        nextPage(1,2);
+
+        startHack();
+
+    }else{
+        alert("Wrong Password ❌");
+    }
+}
+
+/* HACK */
+
+const hackMessages=[
+"Connecting to Birthday Server...",
+"Access Granted...",
+"Loading Secret Memories...",
+"Initializing Love Protocol...",
+"Birthday Surprise Ready 💖"
+];
+
+let index=0;
+
+function startHack(){
+
+    let hack=document.getElementById("hackText");
+
+    let interval=setInterval(()=>{
+
+        hack.innerHTML += hackMessages[index] + "\n";
+
+        index++;
+
+        if(index>=hackMessages.length){
+
+            clearInterval(interval);
+
+            setTimeout(()=>{
+                nextPage(2,3);
+            },3000);
+        }
+
+    },2000);
+}
+
+/* TYPING */
+
+const text="Every year has many days, but today is my favorite because it's the day you were born ✨ I made this little surprise just for you, because this wonderful girl deserves a reminder that you are loved, appreciated, and far more special than you realize. 💫🎁";
+
+let i=0;
+
+function typing(){
+
+    if(i<text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,50);
+    }
+}
+
+typing();
+
+/* COUNTDOWN */
+
+function startCountdown() {
+
+    let secondsLeft = 10;
+
+    document.getElementById("days").innerHTML = "0";
+    document.getElementById("hours").innerHTML = "0";
+    document.getElementById("minutes").innerHTML = "0";
+    document.getElementById("seconds").innerHTML = secondsLeft;
+
+    const countdown = setInterval(() => {
+
+        secondsLeft--;
+
+        document.getElementById("seconds").innerHTML = secondsLeft;
+
+        if (secondsLeft <= 0) {
+
+            clearInterval(countdown);
+
+            nextPage(4,6);
+
+        }
+
+    }, 1000);
+}
+
+/* CANDLE */
+
+function blowCandle(){
+
+    document.getElementById("flame")
+    .style.display="none";
+
+    document.body.classList.add("glow-effect");
+
+    document.getElementById("wishText")
+    .style.display="block";
+
+    confetti({
+        particleCount:250,
+        spread:180
+    });
+
+    setTimeout(()=>{
+
+        nextPage(8,9);
+
+    },4000);
+}
+
+/* FIREWORKS */
+
+function fireworksShow(){
+
+    let duration = 5 * 1000;
+
+    let animationEnd = Date.now() + duration;
+
+    let interval = setInterval(function() {
+
+        if (Date.now() > animationEnd) {
+            clearInterval(interval);
+            nextPage(9,10);
+        }
+
+        confetti({
+            particleCount:100,
+            spread:360,
+            startVelocity:30,
+            origin:{
+                x:Math.random(),
+                y:Math.random()-0.2
+            }
+        });
+
+    },250);
+}
+
+/* MINI GAME */
+
+let score = 0;
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "💖";
+
+    heart.style.left =
+    Math.random()*90 + "%";
+
+    document
+    .getElementById("gameArea")
+    .appendChild(heart);
+
+    heart.addEventListener("click",()=>{
+
+        score++;
+
+        document
+        .getElementById("score")
+        .innerHTML = "Score: " + score;
+
+        heart.remove();
+
+        confetti({
+            particleCount:50,
+            spread:70
+        });
+
+        if(score >= 10){
+
+            setTimeout(()=>{
+
+                alert("Game Completed 💖");
+
+                nextPage(10,11);
+
+            },1000);
+        }
+
+    });
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+setInterval(createHeart,800);
+
+/* GIFT */
+
+function showLetter(){
+
+    document.querySelector(".gift-box")
+    .classList.add("open");
+
+    confetti({
+        particleCount:200,
+        spread:180
+    });
+
+    document.getElementById("letterPreview")
+    .style.display="block";
+}
+function openLetter(){
+
+    document.getElementById("promiseLetter")
+    .style.display="block";
+
+    document.getElementById("giftContinueBtn")
+    .style.display="inline-block";
+
+    confetti({
+        particleCount:150,
+        spread:120
+    });
+}
+
+/* CARD */
+
+function flipCard(){
+
+    document
+    .querySelector(".birthday-card")
+    .classList.toggle("flip");
+}
+
+/* MAGIC CLICK */
+
+document.addEventListener("click", function(e){
+
+    confetti({
+        particleCount:40,
+        spread:70,
+        origin:{
+            x:e.clientX/window.innerWidth,
+            y:e.clientY/window.innerHeight
+        }
+    });
+
+});
+/* SPECIAL REASONS AUTO CHANGE */
+
+const reasons = [
+
+"😊 Even a simple text from you makes me smile instantly 💖",
+
+"😂 I check my phone every 5 minutes hoping it's your message 🤭",
+
+"💫 Your voice feels peaceful like 'Neeve BGM' 🎶",
+
+"📱 Your notification is my favorite notification 😍",
+
+"🥺 The way you care about me makes my Heart feel Safe 💗",
+
+"💖 If beauty had a competition, even the moon would quietly step aside for you 🌹",
+
+"🤣 My WiFi can disconnect, but my thoughts about you never do 🌸",
+
+"🌙 Even stars look less beautiful beside you ✨",
+
+"📸 No matter how many photos I have, I always end up looking at yours 🌹",
+
+"❤️ And the biggest reason? Because you're simply YOU... and that's more than enough for me 💖"
+
+];
+
+let reasonIndex = 0;
+
+setInterval(()=>{
+
+    reasonIndex++;
+
+    if(reasonIndex >= reasons.length){
+
+        reasonIndex = 0;
+    }
+
+    document.getElementById("reasonBox")
+    .innerHTML = reasons[reasonIndex];
+
+},3000);
+
+const memories = [
+
+{
+image:"1stbirthday.jpeg",
+caption:"Your 1st Birthday that I was Celebrated on my Own 💖"
+},
+
+{
+image:"island.jpeg",
+caption:"My Birthday that you Celebrated in a Memorable way 🌸"
+},
+
+{
+image:"funny.jpeg",
+caption:"A Funny moment I never want to forget ✨"
+},
+
+{
+image:"ecopark.jpeg",
+caption:"A beautiful day to Remember💕"
+},
+
+{
+image:"memory.jpeg",
+caption:"Butterflies Flying moment 😊"
+},
+
+{
+image:"ring.jpeg",
+caption:"A memory which is very close to my heart 💗"
+},
+
+{
+image:"rajivgandhi.jpeg",
+caption:"Most beautiful Night ride 🌷"
+},
+
+{
+image:"western.jpeg",
+caption:"You look Awesome in this wear 💗"
+},
+
+{
+image:"boat.jpeg",
+caption:"You made my wish on that day 💖"
+},
+
+{
+image:"saree.jpeg",
+caption:"Future Aunties at Present 😊"
+},
+
+{
+image:"birthdayhug.jpeg",
+caption:"You are always close to my Heart 💖"
+},
+
+{
+image:"islandrope.jpeg",
+caption:"Ramba Ho Ho Ho Ho 😁 Samba Ho Ho Ho Ho 😀"
+},
+
+{
+image:"daddy.jpeg",
+caption:"One Last Pic with Daddy (We 3 together) ✨💕"
+}
+];
+
+let memoryIndex = 0;
+
+setInterval(()=>{
+
+const img = document.getElementById("memoryImage");
+const caption = document.getElementById("memoryCaption");
+
+if(img && caption){
+
+memoryIndex++;
+
+if(memoryIndex >= memories.length){
+memoryIndex = 0;
+}
+
+img.src = memories[memoryIndex].image;
+caption.innerHTML = memories[memoryIndex].caption;
+
+}
+
+},3000);
+/* INTRO AUTO NEXT PAGE */
+
+setTimeout(()=>{
+
+    nextPage(0,1);
+
+},7000);
+</script>
+
+</body>
+</html>
